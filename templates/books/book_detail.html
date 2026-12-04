@@ -1,0 +1,87 @@
+
+{% extends "base.html" %}
+{% block title %}{{ book.title }} | BookVault{% endblock %}
+
+{% block content %}
+
+{% if book.image %}
+<div class="book-detail-backdrop"
+     style="background-image: url('{{ book.image.url }}');"
+     aria-hidden="true">
+</div>
+<div class="book-detail-overlay" aria-hidden="true"></div>
+{% endif %}
+
+<div class="book-detail-page {% if book.image %}has-backdrop{% endif %}">
+
+  <div class="mb-4">
+    <a href="{% url 'books:list' %}" class="detail-back-link">
+      <span>←</span> Back to Book Catalog
+    </a>
+  </div>
+
+  <div class="book-detail-panel" style="view-transition-name: book-{{ book.pk }};">
+    <div class="row g-4 g-lg-5 align-items-center">
+
+      <div class="col-md-4 col-lg-3">
+        {% if book.image %}
+          <div class="detail-cover-wrapper">
+            <img src="{{ book.image.url }}"
+                 class="detail-cover shadow"
+                 alt="Cover of {{ book.title }}">
+          </div>
+        {% else %}
+          <div class="book-placeholder detail-placeholder">
+            <span>BOOKVAULT</span>
+            <strong>{{ book.title }}</strong>
+            <small>{{ book.author }}</small>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="col-md-8 col-lg-9">
+
+        <span class="eyebrow">BOOK DETAILS</span>
+
+        <h1 class="display-5 mt-3 detail-title">
+          {{ book.title }}
+        </h1>
+
+        <p class="fs-5 detail-author">
+          Written by {{ book.author }}
+        </p>
+
+        <div class="detail-divider"></div>
+
+        <h2 class="h6 text-uppercase detail-section-title">
+          About this book
+        </h2>
+
+        <p class="detail-description">
+          {{ book.description|default:"No description provided."|linebreaksbr }}
+        </p>
+
+        <div class="detail-date">
+          <span>Added to your library</span>
+          <strong>{{ book.created_at|date:"F j, Y" }}</strong>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mt-4 detail-actions">
+          <a href="{% url 'books:update' book.pk %}"
+             class="btn btn-primary detail-button">
+            Edit Book
+          </a>
+
+          <a href="{% url 'books:delete' book.pk %}"
+             class="btn btn-outline-danger detail-button">
+            Delete Book
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

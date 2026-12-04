@@ -1,0 +1,113 @@
+
+{% extends "base.html" %}
+
+{% block title %}Welcome to BookVault{% endblock %}
+
+{% block content %}
+
+<section class="home-hero">
+    <div class="home-hero-content">
+        <span class="eyebrow">A SPACE FOR EVERY STORY</span>
+
+        <h1>
+            Every book has a story.<br>
+            <span>Every reader has a journey.</span>
+        </h1>
+
+        <p class="home-hero-description">
+            Your personal reading space. Organize your collection,
+            revisit your favorite stories, and keep every book
+            within reach.
+        </p>
+
+        <div class="home-hero-actions">
+            <a href="{% url 'books:list' %}" class="btn home-primary-btn">
+                Explore My Library <span>→</span>
+            </a>
+
+            <a href="{% url 'books:create' %}" class="home-secondary-btn">
+                + Add a Book
+            </a>
+        </div>
+
+        <div class="home-collection-note">
+            <span class="collection-dot"></span>
+            <span>
+                Currently holding
+                <strong>{{ book_count }} book{{ book_count|pluralize }}</strong>
+                in your collection
+            </span>
+        </div>
+    </div>
+
+    <div class="home-hero-art">
+        <div class="art-caption">THE ART OF READING</div>
+
+        <div class="book-display">
+            <div class="display-book display-book-back">
+                <div class="display-book-spine"></div>
+                <div class="display-book-content">
+                    <span>VOLUME II</span>
+                    <strong>Stories<br>Untold</strong>
+                    <small>A COLLECTION OF THOUGHTS</small>
+                </div>
+            </div>
+
+            <div class="display-book display-book-front">
+                <div class="display-book-spine"></div>
+                <div class="display-book-content">
+                    <span>BOOKVAULT EDITION</span>
+                    <strong>The<br>Quiet<br>Library</strong>
+                    <small>WHERE STORIES LIVE FOREVER</small>
+                </div>
+            </div>
+
+            <div class="book-decoration decoration-one">✳</div>
+            <div class="book-decoration decoration-two">✦</div>
+        </div>
+
+        <div class="art-bottom-caption">
+            <span>01 — READ</span>
+            <span>02 — DISCOVER</span>
+            <span>03 — REMEMBER</span>
+        </div>
+    </div>
+</section>
+
+<section class="home-stats">
+    <div class="home-stat-item">
+        <span class="home-stat-number">{{ book_count }}</span>
+        <span class="home-stat-label">Books in your library</span>
+    </div>
+
+    <div class="home-stat-divider"></div>
+
+    <div class="home-stat-item">
+        <span class="home-stat-number">∞</span>
+        <span class="home-stat-label">Stories to discover</span>
+    </div>
+
+    <div class="home-stat-divider"></div>
+
+    <div class="home-stat-item">
+        <span class="home-stat-number">01</span>
+        <span class="home-stat-label">Personal reading space</span>
+    </div>
+</section>
+
+<section class="home-bottom">
+    <div>
+        <span class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</span>
+        <h2>A library that grows with you.</h2>
+        <p>
+            Keep your collection organized and make room
+            for the stories you have yet to discover.
+        </p>
+    </div>
+
+    <a href="{% url 'books:list' %}" class="home-bottom-link">
+        Visit your library <span>↗</span>
+    </a>
+</section>
+
+{% endblock %}

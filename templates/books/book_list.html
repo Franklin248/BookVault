@@ -1,0 +1,99 @@
+
+{% extends "base.html" %}
+{% block title %}Book Catalog | BookVault{% endblock %}
+
+{% block content %}
+
+<div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
+  <div>
+    <span class="eyebrow">YOUR COLLECTION</span>
+    <h1 class="h2 mt-2 mb-1">Book Catalog</h1>
+    <p class="text-secondary mb-0">Browse and manage the books in your collection.</p>
+  </div>
+  <a href="{% url 'books:create' %}" class="btn btn-primary">＋ Add New Book</a>
+</div>
+
+<form method="get" class="row g-2 mb-4">
+  <div class="col-sm-9 col-md-10">
+    <input type="search" name="q" value="{{ query }}" class="form-control" placeholder="Search by book title or author...">
+  </div>
+  <div class="col-sm-3 col-md-2 d-grid">
+    <button class="btn btn-outline-dark" type="submit">Search</button>
+  </div>
+</form>
+
+{% if books %}
+<div class="row g-4">
+  {% for book in books %}
+  <div class="col-sm-6 col-lg-4 col-xl-3">
+    <article class="card book-card h-100" style="view-transition-name: book-{{ book.pk }};">
+      {% if book.image %}
+        <img src="{{ book.image.url }}" class="card-img-top book-cover" alt="Cover of {{ book.title }}">
+      {% else %}
+        <div class="book-placeholder">
+          <span>BOOKVAULT</span>
+          <strong>{{ book.title|truncatechars:28 }}</strong>
+          <small>{{ book.author|truncatechars:24 }}</small>
+        </div>
+      {% endif %}
+
+      <div class="card-body d-flex flex-column">
+        <h2 class="h5 card-title mb-1">{{ book.title }}</h2>
+        <p class="text-secondary small mb-3">by {{ book.author }}</p>
+        <p class="card-text text-secondary book-description">
+          {{ book.description|default:"No description provided."|truncatechars:115 }}
+        </p>
+
+        <div class="mt-auto d-flex action-group">
+          <a href="{% url 'books:update' book.pk %}" class="btn btn-secondary btn-sm flex-fill">Edit</a>
+
+          <a href="{% url 'books:detail' book.pk %}" class="btn btn-primary btn-sm flex-fill view-book-btn">
+            View
+          </a>
+
+          <a href="{% url 'books:delete' book.pk %}" class="btn btn-danger btn-sm flex-fill">Delete</a>
+        </div>
+      </div>
+    </article>
+  </div>
+  {% endfor %}
+</div>
+
+{% else %}
+<div class="empty-state text-center py-5">
+  <div class="empty-icon">▤</div>
+  <h2 class="h4 mt-3">{% if query %}No matching books found{% else %}Your catalog is empty{% endif %}</h2>
+  <p class="text-secondary">
+    {% if query %}Try another title or author name.{% else %}Add your first book to get started.{% endif %}
+  </p>
+  {% if not query %}
+    <a href="{% url 'books:create' %}" class="btn btn-primary">Add Your First Book</a>
+  {% endif %}
+</div>
+{% endif %}
+
+<script>
+document.querySelectorAll(".view-book-btn").forEach((button) => {
+  button.addEventListener("click", async (event) => {
+    if (!document.startViewTransition) return;
+
+    event.preventDefault();
+
+    const destination = button.href;
+
+    document.documentElement.classList.add("book-transition-active");
+
+    const transition = document.startViewTransition(() => {
+      window.location.href = destination;
+    });
+
+    try {
+      await transition.finished;
+    } catch (error) {
+      window.location.href = destination;
+    }
+  });
+});
+</script>
+
+{% endblock %}
